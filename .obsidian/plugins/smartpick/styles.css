@@ -1,0 +1,1244 @@
+/* SmartPick Styles */
+
+/* Toolbar Container */
+.smartpick-toolbar-container {
+  pointer-events: auto;
+  position: absolute;
+  z-index: 1000;
+}
+
+.smartpick-toolbar-container-mobile {
+  position: fixed;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: calc(100% - 16px);
+}
+
+/* Toolbar */
+.smartpick-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  background: var(--background-secondary);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  backdrop-filter: blur(10px);
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+.smartpick-toolbar-mobile {
+  max-width: calc(100vw - 24px);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+.smartpick-toolbar-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.smartpick-toolbar-overflow {
+  box-sizing: border-box;
+  margin-top: 4px;
+  min-width: 0;
+}
+
+/* Toolbar Button */
+button.smartpick-toolbar-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: none;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--text-normal);
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+  box-shadow: none;
+}
+
+.smartpick-toolbar-mobile button.smartpick-toolbar-button {
+  width: 36px;
+  height: 36px;
+  flex: 0 0 36px;
+}
+
+.smartpick-toolbar-button:hover {
+  background: var(--background-modifier-hover);
+}
+
+.smartpick-toolbar-button:active {
+  background: var(--background-modifier-active-hover);
+}
+
+.smartpick-toolbar-button svg {
+  width: 14px;
+  height: 14px;
+}
+
+.smartpick-toolbar-mobile .smartpick-toolbar-button svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* AI Button indicator */
+.smartpick-toolbar-button-ai {
+  position: relative;
+}
+
+.smartpick-toolbar-button-ai::after {
+  content: '';
+  position: absolute;
+  bottom: 2px;
+  right: 2px;
+  width: 4px;
+  height: 4px;
+  background: var(--interactive-accent);
+  border-radius: 50%;
+}
+
+/* Toolbar Separator - Hidden */
+.smartpick-toolbar-separator {
+  display: none;
+}
+
+/* Preview Modal */
+.smartpick-preview-modal {
+  padding: 12px;
+}
+
+.smartpick-preview-title {
+  margin: 0 0 8px 0;
+  font-size: 1.1em;
+  padding-left: 4px;
+}
+
+.smartpick-preview-template-name {
+  display: none;
+}
+
+.smartpick-preview-content {
+  min-height: 60px;
+  max-height: 400px;
+  padding: 10px;
+  margin-bottom: 10px;
+  background: var(--background-primary);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 8px;
+  overflow-y: auto;
+  font-family: var(--font-text);
+  line-height: 1.5;
+  font-size: 0.9em;
+}
+
+/* Markdown Typography Refinements */
+.smartpick-preview-content p {
+  margin-block-start: 0.5em;
+  margin-block-end: 0.5em;
+}
+
+.smartpick-preview-content ul, 
+.smartpick-preview-content ol {
+  margin-block-start: 0.5em;
+  margin-block-end: 0.5em;
+  padding-inline-start: 1.5em;
+}
+
+.smartpick-preview-content li {
+  margin-bottom: 0.25em;
+}
+
+.smartpick-preview-content h1,
+.smartpick-preview-content h2,
+.smartpick-preview-content h3,
+.smartpick-preview-content h4 {
+  margin-top: 1em;
+  margin-bottom: 0.5em;
+  line-height: 1.3;
+}
+
+.smartpick-preview-content :first-child {
+  margin-top: 0;
+}
+
+.smartpick-preview-content :last-child {
+  margin-bottom: 0;
+}
+
+.smartpick-preview-error {
+  color: var(--text-error);
+  padding: 8px;
+  white-space: pre-wrap; /* Errors might still be plain text */
+}
+
+.smartpick-preview-buttons {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+  padding-top: 4px;
+}
+
+.smartpick-preview-buttons button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border-radius: 6px;
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--text-muted);
+  transition: all 0.15s ease;
+  cursor: pointer;
+}
+
+.smartpick-preview-buttons button:hover {
+  background: var(--background-modifier-hover);
+  color: var(--text-normal);
+}
+
+.smartpick-preview-buttons button svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* Settings Styles */
+.smartpick-hidden-file-input {
+  display: none;
+}
+
+.smartpick-settings {
+  width: 100%;
+}
+
+.smartpick-settings-content {
+  display: flex;
+  flex-direction: column;
+  width: min(700px, calc(100% - 32px));
+  align-self: center;
+  padding-bottom: 32px;
+  gap: 16px;
+}
+
+/* Declarative Settings bridge (Obsidian 1.13.0+) */
+.setting-item.smartpick-declarative-root,
+.smartpick-declarative-root {
+  display: block;
+  width: 100%;
+  padding: 0;
+  margin: 0;
+  border: none;
+  background: none;
+}
+
+body .vertical-tab-content.smartpick-settings-host,
+body .vertical-tab-content.smartpick-settings-host .setting-group {
+  padding-left: 0;
+  padding-right: 0;
+  background: var(--background-primary) !important;
+}
+
+.setting-item.smartpick-declarative-root {
+  border: none;
+  box-shadow: none;
+}
+
+.setting-group .setting-item.smartpick-declarative-root:not(.setting-item-heading),
+.setting-group .setting-item.smartpick-declarative-root.smartpick-settings:not(.setting-item-heading) {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  width: 100%;
+  padding: 0 0 32px 0;
+  margin: 0;
+  border: none;
+  background: none;
+}
+
+/* Settings Tabs */
+.smartpick-settings-tabs {
+  display: flex;
+  align-items: flex-end;
+  align-self: stretch;
+  width: 100%;
+  max-width: 100%;
+  gap: 28px;
+  padding: 0;
+  margin-bottom: 4px;
+  border-bottom: 1px solid var(--background-modifier-border);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.smartpick-settings-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.smartpick-settings-tab {
+  position: relative;
+  flex: 0 0 auto;
+  padding: 0 0 12px;
+  border-radius: 0;
+  background-color: transparent !important;
+  color: var(--text-muted);
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 1.4;
+  cursor: pointer;
+  transition: color 0.15s ease;
+  border: none;
+  margin-bottom: 0;
+  box-shadow: none;
+  text-align: center;
+}
+
+.smartpick-settings-tab:hover {
+  color: var(--text-normal);
+  background-color: transparent !important;
+}
+
+.smartpick-settings-tab.active {
+  background-color: transparent !important;
+  color: var(--text-normal);
+  font-weight: 600;
+  box-shadow: none;
+}
+
+.smartpick-settings-tab.active::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: -1px;
+  left: 0;
+  height: 3px;
+  background: var(--text-normal);
+}
+
+.smartpick-settings-tab-content {
+  animation: fadeIn 0.2s ease;
+  width: 100%;
+}
+
+.smartpick-settings-tab-content > .setting-item {
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.smartpick-settings-tab-content > .setting-item .setting-item-info {
+  margin-left: 0;
+  margin-right: 0;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.smartpick-settings h2 {
+  margin-top: 0;
+  margin-bottom: 16px;
+  padding-bottom: 0;
+  border-bottom: none;
+  font-size: 1.1em;
+}
+
+.smartpick-settings h3 {
+  margin-top: 24px;
+  margin-bottom: 12px;
+  font-size: 0.95em;
+  color: var(--text-muted);
+}
+
+/* Toolbar Group */
+.smartpick-toolbar-group {
+  margin-bottom: 16px;
+  background: var(--background-primary-alt);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 8px;
+  padding: 12px;
+}
+
+.smartpick-toolbar-group-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.smartpick-toolbar-group h4 {
+  margin: 0;
+  font-size: 0.9em;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.smartpick-toolbar-item-edit {
+  display: flex;
+  padding: 6px;
+  background: transparent;
+  border: none;
+  border-radius: 4px;
+  color: var(--text-muted);
+  cursor: pointer;
+  opacity: 0.6;
+  transition: all 0.15s ease;
+}
+
+.smartpick-toolbar-item:hover .smartpick-toolbar-item-edit {
+  opacity: 1;
+}
+
+.smartpick-toolbar-item-edit:hover {
+  background: var(--background-modifier-hover);
+  color: var(--text-normal);
+}
+
+.smartpick-toolbar-group-items {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 6px;
+  min-height: 32px;
+  padding-bottom: 6px; /* Extra padding for easier dropping */
+}
+
+.smartpick-toolbar-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px;
+  min-height: 44px;
+  background: var(--background-secondary);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 6px;
+  transition: all 0.15s ease;
+  cursor: pointer;
+  position: relative;
+  color: var(--text-muted);
+}
+
+.smartpick-toolbar-item:hover {
+  border-color: var(--interactive-accent);
+}
+
+.smartpick-toolbar-item-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.smartpick-toolbar-item-icon svg {
+  width: 14px;
+  height: 14px;
+}
+
+.smartpick-toolbar-item-name {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%) translateY(4px);
+  background: #ffffff;
+  color: #000000;
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.15s ease;
+  z-index: 100;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  border: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.smartpick-toolbar-item:hover .smartpick-toolbar-item-name {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* Tooltip Arrow */
+.smartpick-toolbar-item-name::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  border-width: 4px;
+  border-style: solid;
+  border-color: #ffffff transparent transparent transparent;
+}
+
+.smartpick-toolbar-item-badge {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  padding: 1px 4px;
+  font-size: 9px;
+  background: var(--interactive-accent);
+  color: var(--text-on-accent);
+  border-radius: 4px;
+  font-weight: 600;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s ease;
+}
+
+.smartpick-toolbar-item:hover .smartpick-toolbar-item-badge {
+  opacity: 0.8;
+}
+
+.smartpick-toolbar-item-delete {
+  display: flex;
+  padding: 6px;
+  background: transparent;
+  border: none;
+  border-radius: 4px;
+  color: var(--text-muted);
+  cursor: pointer;
+  opacity: 0.6;
+  transition: all 0.15s ease;
+}
+
+.smartpick-toolbar-item:hover .smartpick-toolbar-item-delete {
+  opacity: 1;
+}
+
+.smartpick-toolbar-item-delete:hover {
+  background: var(--background-modifier-error);
+  color: var(--text-on-accent);
+}
+
+/* Template List */
+.smartpick-template-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.smartpick-template-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  background: var(--background-primary);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 8px;
+  transition: all 0.15s ease;
+}
+
+.smartpick-template-item:hover {
+  border-color: var(--interactive-accent);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.smartpick-template-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.smartpick-template-name {
+  font-weight: 600;
+  font-size: 1.05em;
+}
+
+.smartpick-template-category {
+  font-size: 0.8em;
+  color: var(--text-muted);
+  background: var(--background-secondary);
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+
+.smartpick-template-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.smartpick-template-actions button {
+  display: flex;
+  padding: 6px;
+  background: var(--background-secondary);
+  border: 1px solid transparent;
+  border-radius: 6px;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.smartpick-template-actions button:hover {
+  background: var(--background-modifier-hover);
+  color: var(--text-normal);
+  border-color: var(--background-modifier-border);
+}
+
+/* AI Settings */
+.smartpick-ai-status {
+  margin-left: 8px;
+  font-size: 0.9em;
+}
+
+.smartpick-ai-status.success {
+  color: var(--text-success);
+}
+
+.smartpick-ai-status.error {
+  color: var(--text-error);
+}
+
+/* Drag and Drop Styles */
+.smartpick-sortable-ghost {
+  opacity: 0.4;
+  background: var(--background-modifier-hover);
+}
+
+.smartpick-sortable-drag {
+  cursor: grabbing;
+}
+
+.smartpick-toolbar-container .smartpick-drag-over {
+  background: var(--background-modifier-hover);
+  border: 1px dashed var(--interactive-accent);
+}
+
+
+.smartpick-toolbar-container .smartpick-drag-over-item {
+  border-top: 2px solid var(--interactive-accent);
+}
+
+.smartpick-group-delete {
+  padding: 4px;
+  background: transparent;
+  border: none;
+  border-radius: 4px;
+  color: var(--text-muted);
+  cursor: pointer;
+  opacity: 0.6;
+  transition: all 0.15s ease;
+}
+
+.smartpick-group-delete:hover {
+  background: var(--background-modifier-error);
+  color: var(--text-on-accent);
+  opacity: 1;
+}
+
+.smartpick-toolbar-group h4.smartpick-group-title {
+  margin: 0;
+}
+
+/* Phase 2 Refactoring Styles */
+.smartpick-settings-buttons {
+  margin-top: 24px;
+  margin-bottom: 24px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+
+.smartpick-settings-buttons button {
+  font-family: var(--font-interface);
+  font-size: var(--font-ui-small);
+  font-weight: 500;
+  padding: 6px 14px;
+  height: 32px;
+  border-radius: 6px;
+  border: 1px solid var(--background-modifier-border);
+  background-color: var(--background-secondary-alt);
+  color: var(--text-normal);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+.smartpick-settings-buttons button:hover {
+  background-color: var(--background-modifier-hover);
+  border-color: var(--border-color-hover, var(--text-muted));
+  transform: translateY(-1px);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08);
+}
+
+.smartpick-settings-buttons button:active {
+  transform: translateY(0);
+  background-color: var(--background-modifier-active-hover);
+}
+
+/* CTA primary button ("添加命令") style */
+.smartpick-settings-buttons button.mod-cta {
+  background-color: var(--interactive-accent);
+  color: var(--text-on-accent);
+  border-color: transparent;
+  font-weight: 600;
+}
+
+.smartpick-settings-buttons button.mod-cta:hover {
+  background-color: var(--interactive-accent-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(var(--interactive-accent-rgb, 100, 100, 100), 0.3);
+}
+
+.smartpick-settings-buttons button.mod-cta:active {
+  transform: translateY(0);
+}
+
+.smartpick-confirm-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+/* Utility Classes for Refactoring */
+.smartpick-full-width {
+  width: 100%;
+}
+
+.smartpick-icon-preview {
+  margin-left: 10px;
+  display: flex;
+  align-self: center;
+}
+
+.smartpick-choice-container {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.smartpick-choice-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  min-height: 112px;
+  padding: 16px;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 8px;
+  background: var(--background-primary);
+  cursor: pointer;
+  text-align: center;
+  transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+}
+
+.smartpick-choice-card:hover {
+  border-color: var(--interactive-accent);
+  background: var(--background-modifier-hover);
+  transform: translateY(-1px);
+}
+
+.smartpick-choice-card-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  color: var(--interactive-accent);
+}
+
+.smartpick-choice-card-icon svg {
+  width: 24px;
+  height: 24px;
+}
+
+.smartpick-choice-card strong {
+  color: var(--text-normal);
+  font-size: var(--font-ui-medium);
+}
+
+.smartpick-choice-card span:not(.smartpick-choice-card-icon) {
+  color: var(--text-muted);
+  font-size: var(--font-ui-small);
+  line-height: 1.35;
+}
+
+@media (max-width: 520px) {
+  .smartpick-choice-container {
+    grid-template-columns: 1fr;
+  }
+}
+
+.smartpick-settings-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* SmartPick toolbar overflow and drag sorting */
+.smartpick-toolbar-container {
+  overflow: visible;
+}
+
+.smartpick-toolbar {
+  position: relative;
+  overflow: visible;
+}
+
+button.smartpick-toolbar-button {
+  position: relative;
+  overflow: visible;
+}
+
+.smartpick-toolbar-button[draggable="true"] {
+  cursor: grab;
+}
+
+.smartpick-toolbar-button.smartpick-toolbar-dragging {
+  opacity: 0.45;
+  cursor: grabbing;
+}
+
+.smartpick-toolbar-button.smartpick-toolbar-drop-before::before,
+.smartpick-toolbar-button.smartpick-toolbar-drop-after::before {
+  content: '';
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  width: 2px;
+  border-radius: 2px;
+  background: var(--interactive-accent);
+}
+
+.smartpick-toolbar-button.smartpick-toolbar-drop-before::before {
+  left: -2px;
+}
+
+.smartpick-toolbar-button.smartpick-toolbar-drop-after::before {
+  right: -2px;
+}
+
+.smartpick-toolbar-more-button.is-open {
+  background: var(--background-modifier-hover);
+}
+
+.smartpick-toolbar-more-menu {
+  position: absolute;
+  top: calc(100% + 4px);
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 180px;
+  max-width: min(260px, 80vw);
+  max-height: var(--smartpick-toolbar-more-menu-max-height, 280px);
+  padding: 4px;
+  overflow-y: auto;
+  background: var(--background-secondary);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+  z-index: 1;
+}
+
+.smartpick-toolbar-more-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 28px;
+  padding: 4px 8px;
+  border: none;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--text-normal);
+  cursor: pointer;
+  text-align: left;
+  box-shadow: none;
+}
+
+.smartpick-toolbar-mobile .smartpick-toolbar-more-menu {
+  min-width: min(260px, calc(100vw - 32px));
+  max-height: var(--smartpick-toolbar-more-menu-max-height, min(360px, 60vh));
+}
+
+.smartpick-toolbar-more-menu-above {
+  top: auto;
+  bottom: calc(100% + 4px);
+}
+
+.smartpick-toolbar-more-menu-below {
+  top: calc(100% + 4px);
+  bottom: auto;
+}
+
+.smartpick-toolbar-mobile .smartpick-toolbar-more-item {
+  min-height: 40px;
+  padding: 8px 10px;
+}
+
+.smartpick-toolbar-mobile .smartpick-toolbar-more-item-icon {
+  width: 20px;
+  height: 20px;
+  flex-basis: 20px;
+}
+
+.smartpick-toolbar-mobile .smartpick-toolbar-more-item-icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+.smartpick-toolbar-more-item[draggable="true"] {
+  cursor: grab;
+}
+
+.smartpick-toolbar-more-item.smartpick-toolbar-dragging {
+  opacity: 0.45;
+  cursor: grabbing;
+}
+
+.smartpick-toolbar-more-item.smartpick-toolbar-drop-before,
+.smartpick-toolbar-more-item.smartpick-toolbar-drop-after {
+  position: relative;
+}
+
+.smartpick-toolbar-more-item.smartpick-toolbar-drop-before::before,
+.smartpick-toolbar-more-item.smartpick-toolbar-drop-after::before {
+  content: '';
+  position: absolute;
+  left: 6px;
+  right: 6px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--interactive-accent);
+}
+
+.smartpick-toolbar-more-item.smartpick-toolbar-drop-before::before {
+  top: -2px;
+}
+
+.smartpick-toolbar-more-item.smartpick-toolbar-drop-after::before {
+  bottom: -2px;
+}
+
+.smartpick-toolbar-more-item:hover {
+  background: var(--background-modifier-hover);
+}
+
+.smartpick-toolbar-more-item-disabled {
+  opacity: 0.45;
+}
+
+.smartpick-toolbar-more-item-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  flex: 0 0 16px;
+}
+
+.smartpick-toolbar-more-item-icon svg {
+  width: 14px;
+  height: 14px;
+}
+
+.smartpick-toolbar-more-item-label {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 12px;
+  line-height: 1.3;
+}
+
+.smartpick-toolbar-more-item-ai .smartpick-toolbar-more-item-icon {
+  color: var(--interactive-accent);
+}
+
+.smartpick-toolbar-more-settings-item {
+  margin-top: 4px;
+  border-top: 1px solid var(--background-modifier-border);
+  border-radius: 0 0 5px 5px;
+  padding-top: 8px;
+  color: var(--text-muted);
+}
+
+.smartpick-toolbar-more-settings-item:hover {
+  color: var(--text-normal);
+}
+
+/* Settings cards and command grids */
+.smartpick-card {
+  margin: 0 0 16px 0;
+  padding: 16px;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 8px;
+  background: var(--background-primary);
+}
+
+.smartpick-card-title {
+  margin: 0 0 12px 0;
+  padding-left: 0;
+  padding-right: 0;
+  font-size: 1em;
+  line-height: 1.3;
+}
+
+body .modal.mod-settings .smartpick-settings .smartpick-card > h3.smartpick-card-title,
+.smartpick-card .setting-item-heading.smartpick-card-title {
+  border-top: none;
+  padding: 0;
+  margin-top: 0;
+  margin-bottom: 12px;
+}
+
+.smartpick-card .setting-item-heading.smartpick-card-title .setting-item-name {
+  font-size: 1em;
+}
+
+.smartpick-card .smartpick-settings-buttons {
+  margin-top: 0;
+  margin-bottom: 16px;
+}
+
+.smartpick-command-desc {
+  margin: 0 0 12px 0;
+  color: var(--text-muted);
+  font-size: var(--font-ui-small);
+  line-height: 1.45;
+}
+
+.smartpick-command-grid {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  grid-auto-rows: 30px;
+  gap: 10px;
+  align-content: start;
+  width: 100%;
+  min-height: 30px;
+  padding: 8px;
+  border: 1px dashed var(--background-modifier-border);
+  border-radius: 8px;
+  background: var(--background-primary-alt);
+}
+
+.smartpick-command-grid.is-empty {
+  height: 52px;
+}
+
+.smartpick-command-tile {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 30px;
+  background: var(--background-secondary);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 7px;
+  cursor: grab;
+  position: relative;
+  overflow: hidden;
+  transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+}
+
+.smartpick-command-tile:hover {
+  background: var(--background-modifier-hover);
+  border-color: var(--interactive-accent);
+  transform: translateY(-1px);
+}
+
+.smartpick-command-tile.is-disabled {
+  opacity: 0.35;
+}
+
+.smartpick-command-tile-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-normal);
+}
+
+.smartpick-command-tile-icon svg {
+  width: 16px;
+  height: 16px;
+}
+
+.smartpick-command-tile-badge {
+  position: absolute;
+  top: 3px;
+  right: 3px;
+  min-width: 16px;
+  height: 13px;
+  padding: 0 4px;
+  font-size: 9px;
+  background: var(--interactive-accent);
+  color: var(--text-on-accent);
+  border-radius: 4px;
+  font-weight: 800;
+  line-height: 13px;
+  text-align: center;
+}
+
+.smartpick-command-tile-actions {
+  position: absolute;
+  right: 4px;
+  bottom: 4px;
+  display: flex;
+  gap: 3px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s ease;
+}
+
+.smartpick-command-tile:hover .smartpick-command-tile-actions,
+.smartpick-command-tile:focus-within .smartpick-command-tile-actions {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.smartpick-command-tile-action {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  background: transparent;
+  border: none;
+  border-radius: 4px;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.smartpick-command-tile-action svg {
+  width: 11px;
+  height: 11px;
+}
+
+.smartpick-command-tile-action:hover {
+  background: var(--background-modifier-hover);
+  color: var(--text-normal);
+}
+
+.smartpick-command-tile-delete:hover {
+  background: var(--background-modifier-error);
+  color: var(--text-on-accent);
+}
+
+.smartpick-command-grid.smartpick-drag-over {
+  background: var(--background-modifier-hover);
+  border: 1px dashed var(--interactive-accent);
+}
+
+.smartpick-command-tile.smartpick-drag-over-item {
+  border-color: var(--interactive-accent);
+  box-shadow: inset 0 0 0 1px var(--interactive-accent);
+}
+
+@media (max-width: 720px) {
+  .smartpick-command-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.smartpick-command-grid-mobile {
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  grid-auto-rows: 44px;
+}
+
+.smartpick-command-grid-mobile .smartpick-command-tile {
+  box-sizing: border-box;
+  height: 44px;
+  justify-content: flex-start;
+  padding: 0 146px 0 10px;
+  cursor: pointer;
+}
+
+.smartpick-command-grid-mobile .smartpick-command-tile-actions {
+  right: 6px;
+  bottom: 10px;
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.smartpick-command-grid-mobile .smartpick-command-tile-action {
+  width: 24px;
+  height: 24px;
+}
+
+.smartpick-command-grid-mobile .smartpick-command-tile-action svg {
+  width: 14px;
+  height: 14px;
+}
+
+.smartpick-command-tile-action:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.smartpick-command-tile-action:disabled:hover {
+  background: transparent;
+  color: var(--text-muted);
+}
+
+.smartpick-item-actions {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: flex;
+  gap: 4px;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+.smartpick-toolbar-item:hover .smartpick-item-actions {
+  opacity: 1;
+}
+
+/* Disabled toolbar item */
+.smartpick-toolbar-item.is-disabled {
+  opacity: 0.5;
+}
+
+.smartpick-toolbar-item.is-disabled .smartpick-toolbar-item-name {
+  text-decoration: line-through;
+  color: var(--text-muted);
+}
+
+/* Toggle enable/disable button */
+button.smartpick-toggle-btn {
+  display: flex;
+  padding: 4px;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  outline: none;
+  box-shadow: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  opacity: 0.6;
+  transition: all 0.15s ease;
+}
+
+.smartpick-toolbar-item:hover .smartpick-toggle-btn {
+  opacity: 1;
+}
+
+.smartpick-toggle-btn:hover {
+  background: transparent;
+  color: var(--text-normal);
+}
+
+.smartpick-toggle-btn svg {
+  width: 14px;
+  height: 14px;
+}
