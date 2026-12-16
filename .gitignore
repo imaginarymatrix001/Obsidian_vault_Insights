@@ -1,2 +1,22 @@
 .obsidian/workspace.json 
 .obsidian/workspace-mobile.json
+/_system/runtime/
+__pycache__/
+*.pyc
+.env*
+/_system/config/*.local.*
+/0. Insights Framework/*.md
+!/0. Insights Framework/01. Project Guide.md
+/1. Daily Feed/
+/2. YouTube/
+/3. Podcasts/
+/4. Other Sources/
+/5. My Insights/
+*.mp3
+*.mp4
+*.wav
+*.srt
+*.vtt
+*.m4a
+*.sqlite*
+*.gguf

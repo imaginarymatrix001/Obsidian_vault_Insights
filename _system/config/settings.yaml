@@ -1,0 +1,31 @@
+network:
+  allow_media_download: false
+schedule:
+  daily_scan: "08:00"
+  timezone: Asia/Shanghai
+  queue_check_minutes: 5
+discovery:
+  default_mode: L1
+  initial_display_limit: 5
+processing:
+  require_selection: true
+  max_concurrent_jobs: 1
+  auto_translate: true
+  auto_summarize: true
+  keep_media: false
+models:
+  llm: qwen3:4b
+  whisper: mobiuslabsgmbh/faster-whisper-large-v3-turbo
+  device: cuda
+budget:
+  paid_api_enabled: false
+  monthly_api_limit_usd: 0
+glossary:
+  LEGO: 乐高
+  Coca-Cola: 可口可乐
+  Pepsi: 百事
+  bottlers: 装瓶商
+  Costco: Costco
+  Walmart: 沃尔玛
+  Sam's Club: 山姆会员店
+  Kirkland Signature: Kirkland Signature
